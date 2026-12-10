@@ -1,0 +1,98 @@
+# Where each rule comes from. The specification is the source of truth for the requirement;
+# this ruleset is the executable check. See openlint#40, "Standards as separate Git workstreams".
+standard:
+  name: Agent Skills
+  url: https://agentskills.io/specification
+  maintainer: agentskills.io (originated by Anthropic; open specification)
+  reference_implementation: https://github.com/agentskills/agentskills/tree/main/skills-ref
+  notes: >-
+    Clause text is paraphrased, never copied. Section names below are the specification's
+    headings as of 2026-12-10; re-check them when the specification changes.
+upstream_ruleset: null   # the specification publishes a validator (skills-ref), not a ruleset
+stage: incubating       # incubating -> maintained -> co-owned -> federated (openlint#40)
+issue: https://github.com/openlint/openlint/issues/11
+rules:
+  skill-frontmatter-present:
+    clause: "SKILL.md format: YAML frontmatter followed by Markdown"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-frontmatter-parses:
+    clause: "SKILL.md format"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-name-present:
+    clause: "Frontmatter: name (required)"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-name-format:
+    clause: "Frontmatter: name constraints (1-64 chars, lowercase, digits, hyphens; no leading, trailing or consecutive hyphens)"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-name-matches-directory:
+    clause: "Frontmatter: name must match the parent directory name"
+    url: https://agentskills.io/specification
+    level: "normative; severity lowered to warn, see README"
+  skill-description-present:
+    clause: "Frontmatter: description (required)"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-description-max-length:
+    clause: "Frontmatter: description, 1-1024 characters"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-description-min-length:
+    clause: "Frontmatter: description should say what the skill does and when to use it"
+    url: https://agentskills.io/specification
+    level: "recommendation; 40-character floor is OpenLint's"
+  skill-description-says-when:
+    clause: "Frontmatter: description should say what the skill does and when to use it"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-compatibility-max-length:
+    clause: "Frontmatter: compatibility, 1-500 characters"
+    url: https://agentskills.io/specification
+    level: "normative"
+  skill-metadata-string-map:
+    clause: "Frontmatter: metadata, a map from string keys to string values"
+    url: https://agentskills.io/specification
+    level: "normative; severity lowered to warn, see README"
+  skill-allowed-tools-string:
+    clause: "Frontmatter: allowed-tools, space-delimited list (experimental)"
+    url: https://agentskills.io/specification
+    level: "normative for an experimental field"
+  skill-spec-keys-only:
+    clause: "Frontmatter: the defined fields; other data goes under metadata"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-license-declared:
+    clause: "Frontmatter: license (optional)"
+    url: https://agentskills.io/specification
+    level: "recommendation; OpenLint's"
+  skill-body-max-lines:
+    clause: "Progressive disclosure: keep SKILL.md under 500 lines"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-body-max-tokens:
+    clause: "Progressive disclosure: under about 5,000 tokens"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-links-resolve:
+    clause: "File references"
+    url: https://agentskills.io/specification
+    level: "normative in effect: a broken reference cannot load"
+  skill-links-self-contained:
+    clause: "File references: relative paths from the skill root"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-references-one-level:
+    clause: "File references: keep references one level deep"
+    url: https://agentskills.io/specification
+    level: "recommendation"
+  skill-no-pipe-to-shell:
+    clause: "none: OpenLint safety rule, measured in the 2026-12-10 Agent Skills market sweep"
+    url: https://agentskills.io/specification
+    level: "openlint"
+  skill-no-secret-literals:
+    clause: "none: OpenLint safety rule"
+    url: https://agentskills.io/specification
+    level: "openlint"
